@@ -1,0 +1,197 @@
+:root {
+    --bg: #2b2b2b;
+    /* Mörkgrå bakgrund istället för svart */
+    --card: #1c1c1c;
+    /* Kortbakgrund */
+    --accent: #ff2d55;
+    /* Accentfärg */
+    --text: #e5e5e5;
+    /* Huvudtext */
+    --text-secondary: #ccc;
+    /* Sekundärtext */
+    --box-bg: #333;
+    /* Bakgrund för info-boxar */
+}
+
+/* BODY */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* HEADER */
+.topbar {
+    background: #1a1a1a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 30px;
+    border-bottom: 2px solid var(--accent);
+}
+
+nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    margin-left: 18px;
+}
+
+nav a:hover {
+    color: #fff;
+}
+
+/* HERO SECTION */
+.hero {
+    height: 40vh;
+    background: url('bilder/hero.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-text {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* WRAPPER */
+.wrapper {
+    width: 92%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* CARS GRID */
+.cars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 40px 0;
+}
+
+/* INDIVIDUAL CAR CARD */
+.car {
+    background: var(--card);
+    padding: 18px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.car:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+}
+
+/* IMAGE BOX */
+.image-box {
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.car:hover .image-box img {
+    transform: scale(1.08);
+}
+
+/* CAR INFO BOXES */
+.info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.info p {
+    background: var(--box-bg);
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin: 0;
+    font-size: 14px;
+    color: var(--text);
+}
+
+/* PRICE BOX */
+.price {
+    background: var(--box-bg);
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 20px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #222;
+    color: #aaa;
+    margin-top: 40px;
+}
+
+.cars-title {
+    text-align: center;
+    color: rgb(225, 225, 225);
+    font-size: 32px;
+    margin: 40px 0 20px 0;
+    letter-spacing: 1px;
+}
+
+
+/*text-transform: uppercase; Skulle varit med ovanför i cars-title men blev inte snyggt.*/
+
+.cars-title::after {
+    content: "";
+    display: block;
+    width: 80px;
+    /* Bredd på strecket */
+    height: 3px;
+    /* Tjocklek på strecket */
+    background-color: #ff2d55;
+    /* Samma färg som rubriken */
+    margin: 10px auto 0 auto;
+    /* Centrerar strecket under rubriken */
+    border-radius: 2px;
+    /* Lite rundade hörn */
+}
+
+.about-text {
+    text-align: center;
+    color: #e5e5e5;
+    font-size: 18px;
+    font-weight: 400;
+    margin: 20px 0 10px 0;
+    position: relative;
+    line-height: 1.6;
+}
+
+
+.about-text::after {
+    content: "";
+    display: block;
+    width: 100%;
+    /* Bredd på strecket */
+    height: 3px;
+    /* Tjocklek */
+    background-color: rgb(75, 75, 75);
+    /* Accentfärg */
+    margin: 12px auto 0 auto;
+    /* Centrerar strecket */
+    border-radius: 2px;
+    /* Rundade hörn */
+}
